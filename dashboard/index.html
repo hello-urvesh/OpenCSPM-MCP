@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MCP Security Lab | Build, Break, Secure</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-content">
+        <div class="brand">
+          <span class="logo">MCP</span>
+          <div>
+            <h1>MCP Security Lab</h1>
+            <p>Interactive workshop companion for NullCon Goa 2026</p>
+          </div>
+        </div>
+        <nav class="nav">
+          <a href="#overview">Overview</a>
+          <a href="#learning-path">Learning Path</a>
+          <a href="#labs">Labs</a>
+          <a href="#owasp">OWASP MCP Top 10</a>
+          <a href="#quiz">Checkpoint</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section id="overview" class="hero">
+        <div class="container hero-grid">
+          <div>
+            <p class="eyebrow">Bachav + Hamla: Build · Break · Secure</p>
+            <h2>Design an MCP-powered SOC assistant, then attack it.</h2>
+            <p>
+              This interactive lab mirrors the workshop narrative: build MCP servers that enrich detections with
+              LLM context, identify the attack surface, and apply secure-by-default guardrails. Explore live
+              telemetry, playbooks, and exploit simulations without leaving your browser.
+            </p>
+            <div class="hero-actions">
+              <button class="primary" id="startPath">Start the guided path</button>
+              <button class="ghost" id="openLab">Jump to hands-on lab</button>
+            </div>
+            <div class="metrics">
+              <div>
+                <span class="metric">8</span>
+                <p>Modules</p>
+              </div>
+              <div>
+                <span class="metric">5</span>
+                <p>Attack paths</p>
+              </div>
+              <div>
+                <span class="metric">10</span>
+                <p>OWASP MCP risks</p>
+              </div>
+            </div>
+          </div>
+          <div class="hero-panel">
+            <h3>Session Control Room</h3>
+            <div class="panel-grid">
+              <div class="panel-card">
+                <p>Telemetry Feed</p>
+                <h4>78% MCP coverage</h4>
+                <small>Live signals: IAM, SIEM, EDR</small>
+              </div>
+              <div class="panel-card">
+                <p>Guardrails</p>
+                <h4>Policy enforced</h4>
+                <small>Schema validation, trust tiers</small>
+              </div>
+              <div class="panel-card">
+                <p>Attack Simulator</p>
+                <h4>5 chains staged</h4>
+                <small>Prompt injection, data exfil, tool abuse</small>
+              </div>
+            </div>
+            <div class="terminal" aria-live="polite">
+              <div class="terminal-header">MCP-CLI</div>
+              <pre id="terminalOutput">$ mcp scan --profile soc-assistant
+[+] 12 tools registered
+[+] 4 telemetry connectors live
+[!] 2 risky tools flagged for review</pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="learning-path" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>Learning Path</h2>
+            <p>Follow the guided journey or jump into any module. Track your progress in real time.</p>
+          </div>
+          <div class="path-toolbar">
+            <div class="filters" role="group" aria-label="Module filters">
+              <button class="filter active" data-filter="all">All</button>
+              <button class="filter" data-filter="foundation">Foundation</button>
+              <button class="filter" data-filter="build">Build MCP SOC</button>
+              <button class="filter" data-filter="attack">Attack</button>
+              <button class="filter" data-filter="defend">Defend</button>
+              <button class="filter" data-filter="govern">Governance</button>
+            </div>
+            <label class="search">
+              <span>Search</span>
+              <input type="search" id="moduleSearch" placeholder="Find a module" />
+            </label>
+          </div>
+          <div class="progress">
+            <div>
+              <h4>Path Progress</h4>
+              <p>Complete modules to unlock advanced labs.</p>
+            </div>
+            <div class="progress-bar">
+              <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <span id="progressValue">0% complete</span>
+          </div>
+          <div id="modules" class="card-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="labs" class="section alt">
+        <div class="container">
+          <div class="section-head">
+            <h2>Hands-on Labs</h2>
+            <p>Practice MCP offense and defense with guided, repeatable exercises.</p>
+          </div>
+          <div class="lab-grid">
+            <article class="lab-card">
+              <h3>Lab 01 · MCP SOC Blueprint</h3>
+              <p>Map your telemetry sources, define tool contracts, and publish a secure MCP server.</p>
+              <ul>
+                <li>Define tool schemas</li>
+                <li>Register with a SOC copilot</li>
+                <li>Validate evidence trail</li>
+              </ul>
+              <button class="primary" data-lab="blueprint">Launch Lab</button>
+            </article>
+            <article class="lab-card">
+              <h3>Lab 02 · Prompt Injection Drill</h3>
+              <p>Exploit an MCP tool with malicious context and measure blast radius.</p>
+              <ul>
+                <li>Craft injection payloads</li>
+                <li>Analyze tool call leakage</li>
+                <li>Patch with guardrails</li>
+              </ul>
+              <button class="primary" data-lab="injection">Launch Lab</button>
+            </article>
+            <article class="lab-card">
+              <h3>Lab 03 · Tool Abuse Chain</h3>
+              <p>Chain tool calls to escalate privileges and exfiltrate sensitive telemetry.</p>
+              <ul>
+                <li>Abuse over-permissioned tools</li>
+                <li>Pivot to cloud API abuse</li>
+                <li>Detect and block</li>
+              </ul>
+              <button class="primary" data-lab="abuse">Launch Lab</button>
+            </article>
+          </div>
+          <div class="lab-console" aria-live="polite">
+            <h3>Lab Console</h3>
+            <p id="labStatus">Select a lab to see the walkthrough checklist.</p>
+            <ol id="labChecklist"></ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="owasp" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>OWASP MCP Top 10</h2>
+            <p>Translate OWASP LLM-style risks into MCP-specific controls and safeguards.</p>
+          </div>
+          <div class="owasp-grid">
+            <div class="owasp-card">
+              <h3>MCP01: Prompt Injection in Toolchains</h3>
+              <p>Guard against unsafe tool arguments, prompt override, and indirect prompt injection.</p>
+            </div>
+            <div class="owasp-card">
+              <h3>MCP02: Excessive Tool Permissions</h3>
+              <p>Enforce least privilege, scoped credentials, and explicit allowlists.</p>
+            </div>
+            <div class="owasp-card">
+              <h3>MCP03: Sensitive Context Leakage</h3>
+              <p>Prevent telemetry, PII, and secrets from leaking through LLM responses.</p>
+            </div>
+            <div class="owasp-card">
+              <h3>MCP04: Tool Output Poisoning</h3>
+              <p>Validate tool responses to stop malicious data poisoning detection logic.</p>
+            </div>
+            <div class="owasp-card">
+              <h3>MCP05: Implicit Trust in Tool Results</h3>
+              <p>Require confidence scoring and provenance checks for each tool output.</p>
+            </div>
+            <div class="owasp-card">
+              <h3>MCP06: Unbounded Agent Autonomy</h3>
+              <p>Define approval gates, execution budgets, and rate limits.</p>
+            </div>
+            <div class="owasp-card">
+              <h3>MCP07: Model Context Exfiltration</h3>
+              <p>Segment context and prevent cross-tenant or cross-case data bleed.</p>
+            </div>
+            <div class="owasp-card">
+              <h3>MCP08: Supply Chain Tool Risk</h3>
+              <p>Verify MCP server integrity, signed schemas, and monitoring hooks.</p>
+            </div>
+            <div class="owasp-card">
+              <h3>MCP09: Insecure Tool Authentication</h3>
+              <p>Use strong authN/Z, short-lived tokens, and audit logs.</p>
+            </div>
+            <div class="owasp-card">
+              <h3>MCP10: Lack of Observability</h3>
+              <p>Collect trace data for every tool invocation to enable forensic replay.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="quiz" class="section alt">
+        <div class="container">
+          <div class="section-head">
+            <h2>Checkpoint Quiz</h2>
+            <p>Validate understanding before moving to live exploit simulations.</p>
+          </div>
+          <form id="quizForm" class="quiz">
+            <div class="quiz-question">
+              <h3>1. Which MCP control best reduces prompt injection risk?</h3>
+              <label><input type="radio" name="q1" value="a" /> Free-form tool schemas</label>
+              <label><input type="radio" name="q1" value="b" /> Strict schema validation & allowlists</label>
+              <label><input type="radio" name="q1" value="c" /> More agent autonomy</label>
+            </div>
+            <div class="quiz-question">
+              <h3>2. What is the primary goal of MCP tool provenance?</h3>
+              <label><input type="radio" name="q2" value="a" /> Faster responses</label>
+              <label><input type="radio" name="q2" value="b" /> Proof of origin and integrity</label>
+              <label><input type="radio" name="q2" value="c" /> More LLM creativity</label>
+            </div>
+            <div class="quiz-question">
+              <h3>3. Which action mitigates tool output poisoning?</h3>
+              <label><input type="radio" name="q3" value="a" /> Blindly trust tool output</label>
+              <label><input type="radio" name="q3" value="b" /> Validate responses and add confidence scores</label>
+              <label><input type="radio" name="q3" value="c" /> Disable logging</label>
+            </div>
+            <button class="primary" type="submit">Score my answers</button>
+            <p id="quizResult" class="quiz-result"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div>
+          <h3>MCP Security Lab</h3>
+          <p>Purpose-built for the NullCon Goa 2026 workshop on MCP security.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#learning-path">Learning Path</a></li>
+            <li><a href="#labs">Labs</a></li>
+            <li><a href="#owasp">OWASP MCP Top 10</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Workshop Focus</h4>
+          <ul>
+            <li>Build MCP servers for SOC workflows</li>
+            <li>Threat model MCP attack surfaces</li>
+            <li>Defend with guardrails & governance</li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
